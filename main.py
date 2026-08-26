@@ -1,8 +1,16 @@
-from card_handler import build_deck
+from blackjack import Blackjack
+from card_handler import Cards
 
 def main():
-    deck = build_deck()
-    for card in deck:
-        print(card)
-    print(len(deck))
+    blackjack = Blackjack()
+    deck = Cards(blackjack.total_decks)
+    deck.shuffle_deck()
+
+    print()
+    for i in range(0, 3):
+        blackjack.hand.append(blackjack.draw(deck.deck))
+        print(blackjack.hand)
+        blackjack.check_total()
+        print()
+
 main()
